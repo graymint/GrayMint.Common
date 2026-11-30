@@ -24,8 +24,9 @@
       ApiClientEnvironment                the environment the API starts in to write its document (default: Development)
 
     The files stay in the project and in git, so a commit shows how the API changed. They are written again when the
-    API's build changed, or the project file or this package did. An ApiException.ts beside them is the TypeScript
-    client's own exception class.
+    API's build changed, or the project file or this package did. NSwag writes them with LF, as git keeps them: with
+    the machine's own line ends it rewrote an unchanged client on every Windows build, and git listed it as changed.
+    An ApiException.ts beside them is the TypeScript client's own exception class.
   -->
 
   <PropertyGroup>

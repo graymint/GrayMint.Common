@@ -96,7 +96,7 @@
       "serviceHost": null,
       "serviceSchemes": null,
       "output": "$(output)",
-      "newLineBehavior": "Auto"
+      "newLineBehavior": "LF"
     }
   }
 }
