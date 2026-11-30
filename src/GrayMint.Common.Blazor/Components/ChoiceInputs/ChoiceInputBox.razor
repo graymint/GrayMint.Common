@@ -1,0 +1,115 @@
+﻿@typeparam T
+
+@* a setting's choices as radios; a choice with a box shows it under itself while picked *@
+<MudDialog Style="width:520px">
+    <TitleContent>
+        <MudText Typo="Typo.h6">@Title</MudText>
+    </TitleContent>
+    <DialogContent>
+        @if (Description != null)
+        {
+            <MudText Typo="Typo.body2" Class="mb-3">@Description</MudText>
+        }
+        <MudRadioGroup T="int" @bind-Value="@_picked">
+            @for (var i = 0; i < Choices.Count; i++)
+            {
+                var index = i;
+                <ChoiceRadio T="int" Value="@index" Title="@Choices[index].Title" Description="@Choices[index].Description" />
+                <MudFlexBreak />
+                @if (_picked == index)
+                {
+                    @switch (_states[index])
+                    {
+                        case NumberChoiceState<T> number:
+                            <div class="pl-10 mb-3" style="width: 100%">
+                                <MudNumericField T="int?" @bind-Value="@number.Number" Label="@number.Choice.Label"
+                                                 Variant="Variant.Outlined" Error="@(number.Error != null)"
+                                                 ErrorText="@number.Error" Immediate />
+                            </div>
+                            <MudFlexBreak />
+                            break;
+                        case TextChoiceState<T> text:
+                            <div class="pl-10 mb-3" style="width: 100%">
+                                <MudTextField T="string" @bind-Value="@text.Text" Label="@text.Choice.Label"
+                                              Placeholder="@text.Choice.Placeholder" Variant="Variant.Outlined"
+                                              Error="@(text.Error != null)" ErrorText="@text.Error" Immediate />
+                            </div>
+                            <MudFlexBreak />
+                            break;
+                    }
+                }
+            }
+        </MudRadioGroup>
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" OnClick="@Ok" Disabled="@(!CanSave)">@CommonResource.OK</MudButton>
+        <MudButton Color="Color.Secondary" OnClick="@(() => MudDialog.Cancel())">@CommonResource.Cancel</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    private IReadOnlyList<ChoiceState<T>> _states = [];
+    private int _openedPick;
+    private int _picked;
+
+    [CascadingParameter] public IMudDialogInstance MudDialog { get; set; } = null!;
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Description { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyList<InputChoice<T>> Choices { get; set; } = [];
+    [Parameter] public T Value { get; set; } = default!;
+    [Parameter] public EventCallback<T> ValueChanged { get; set; }
+
+    // a value no choice is, which only another editor makes, opens with none picked
+    private bool IsUnchanged => _picked >= 0 && _picked == _openedPick && !_states[_picked].IsChanged;
+
+    // OK on what the dialog opened with only closes it, even where another editor made a value the box would refuse
+    private bool CanSave => IsUnchanged || (_picked >= 0 && _states[_picked].Error == null);
+
+    protected override void OnInitialized()
+    {
+        _states = Choices.Select(x => x.CreateState(Value)).ToArray();
+        _openedPick = FindChoice(Value);
+        _picked = _openedPick;
+    }
+
+    private int FindChoice(T value)
+    {
+        for (var i = 0; i < Choices.Count; i++)
+            if (Choices[i].Matches(value))
+                return i;
+
+        return -1;
+    }
+
+    // the dialog closes first, so the change is made with the page in view
+    private async Task Ok()
+    {
+        // OK is off then
+        if (!CanSave)
+            return;
+
+        if (IsUnchanged) {
+            MudDialog.Cancel();
+            return;
+        }
+
+        var value = _states[_picked].GetValue();
+        MudDialog.Close(DialogResult.Ok(true));
+        await ValueChanged.InvokeAsync(value);
+    }
+
+    // valueChanged gets the value when OK is pressed on a change
+    public static async Task ShowAsync(IDialogService dialogService, string title, string? description,
+        IReadOnlyList<InputChoice<T>> choices, T value, EventCallback<T> valueChanged)
+    {
+        var dialog = await dialogService.ShowAsync<ChoiceInputBox<T>>(null, new DialogParameters<ChoiceInputBox<T>> {
+            { x => x.Title, title },
+            { x => x.Description, description },
+            { x => x.Choices, choices },
+            { x => x.Value, value },
+            { x => x.ValueChanged, valueChanged }
+        });
+
+        await dialog.Result;
+    }
+}

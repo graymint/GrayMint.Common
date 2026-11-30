@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <!-- Version, language and package metadata come from src/Directory.Build.props. -->
   <PropertyGroup>
-    <Description>Blazor WebAssembly components on MudBlazor for admin panels: a property list that shows and edits each value in place, a card that frames a list or an item (title, refresh, search, delete), typed input and select dialogs, and a wait state</Description>
+    <Description>Blazor WebAssembly components on MudBlazor for admin panels: a property list that shows and edits each value in place, a card that frames a list or an item (title, refresh, search, delete), typed input, choice and select dialogs, and a wait state</Description>
     <TargetFramework>net11.0</TargetFramework>
     <IsPackable>true</IsPackable>
   </PropertyGroup>

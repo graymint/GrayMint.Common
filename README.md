@@ -13,7 +13,7 @@
 | [GrayMint.Common.Acme](https://www.nuget.org/packages/GrayMint.Common.Acme) | Let's Encrypt certificates for your users' domains over the HTTP-01 challenge: the order with a check of port 80 first, the challenge's answer, and Kestrel's certificate for each domain of a connection. |
 | [GrayMint.Common.OpenApi](https://www.nuget.org/packages/GrayMint.Common.OpenApi) | ASP.NET Core's own OpenAPI document, worded from the app's doc comments, and the Scalar UI, with bearer-token auth, in two calls; a client generated from the document keeps NSwag's names and types. Formerly GrayMint.Common.Swagger. |
 | [GrayMint.Common.OpenApi.ClientGenerator](https://www.nuget.org/packages/GrayMint.Common.OpenApi.ClientGenerator) | An API's C# and TypeScript clients, made on the client project's build from the API project's document, with one set of NSwag settings for every client; a reusable workflow publishes a client's new version whenever its API changes. |
-| [GrayMint.Common.Blazor](https://www.nuget.org/packages/GrayMint.Common.Blazor) | Blazor WebAssembly components on MudBlazor for admin panels: a property list that shows and edits each value in place, a card that frames a list or an item, typed input and select dialogs, and a wait state. |
+| [GrayMint.Common.Blazor](https://www.nuget.org/packages/GrayMint.Common.Blazor) | Blazor WebAssembly components on MudBlazor for admin panels: a property list that shows and edits each value in place, a card that frames a list or an item, typed input, choice and select dialogs, and a wait state. |
 
 All packages target `net11.0` and ship under a single shared version.
 
@@ -316,8 +316,29 @@ state, errors, warnings and input dialogs.
 </GmCard>
 ```
 
+A value that is one of a few choices, some with a value of their own, takes a `PropertyChoiceItem`: its pencil opens
+a dialog with a radio per choice and, under the picked one, its box. A `FixedChoice` is one value, such as Off; a
+`NumberChoice` takes a whole number, checked against its range; a `TextChoice` takes text, checked by its own rule.
+Each choice may say what it means under its title and give the row's text for its value. OK with nothing changed saves
+nothing, and a box left as it was keeps its value as it was, with what the box cannot show.
+
+```razor
+<PropertyChoiceItem T="int?" Label="Session time" Choices="@_sessionTimes" Value="@_plan.SessionMinutes"
+                    ValueChanged="OnSessionMinutesChanged" />
+
+@code {
+    private readonly IReadOnlyList<InputChoice<int?>> _sessionTimes = [
+        new FixedChoice<int?> { Title = "No limit", Value = null },
+        new NumberChoice<int?> {
+            Title = "Minutes", Label = "Minutes", Min = 1, Error = "Type 1 minute or more.", DefaultNumber = 30,
+            ToNumber = x => x, ToValue = x => x, Text = x => $"{x} minutes"
+        }
+    ];
+}
+```
+
 The app registers MudBlazor (`builder.Services.AddMudServices()`) and imports `GrayMint.Common.Blazor.Components` and
-its `PropertyLists` namespace in `_Imports.razor`.
+its `PropertyLists` and `ChoiceInputs` namespaces in `_Imports.razor`.
 
 ## Development
 

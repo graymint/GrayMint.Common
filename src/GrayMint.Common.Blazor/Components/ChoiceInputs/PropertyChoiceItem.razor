@@ -1,0 +1,33 @@
+﻿@typeparam T
+@using GrayMint.Common.Blazor.Components.PropertyLists
+@inject IDialogService DialogService
+
+@* a property whose pencil offers its choices in a ChoiceInputBox, shown as the chosen one's text *@
+<PropertyItem T="string" Label="@Label" Value="@GetText()" HelperText="@HelperText" StatusMessage="@StatusMessage"
+              StatusColor="@StatusColor" Readonly="@Readonly" OnClickEdit="@OnEdit" />
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<InputChoice<T>> Choices { get; set; } = [];
+    [Parameter] public T Value { get; set; } = default!;
+    [Parameter] public EventCallback<T> ValueChanged { get; set; }
+
+    // the dialog's, under its title
+    [Parameter] public string? Description { get; set; }
+    [Parameter] public string? HelperText { get; set; }
+    [Parameter] public string? StatusMessage { get; set; }
+    [Parameter] public Color StatusColor { get; set; }
+    [Parameter] public bool Readonly { get; set; }
+
+    // a value no choice is, which only another editor makes, shows as not set
+    private string GetText()
+    {
+        var choice = Choices.FirstOrDefault(x => x.Matches(Value));
+        return choice?.GetText(Value) ?? CommonResource.NotSet;
+    }
+
+    private Task OnEdit()
+    {
+        return ChoiceInputBox<T>.ShowAsync(DialogService, Label, Description, Choices, Value, ValueChanged);
+    }
+}

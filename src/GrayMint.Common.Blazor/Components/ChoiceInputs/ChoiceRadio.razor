@@ -1,0 +1,23 @@
+﻿@typeparam T
+
+@* a choice in a radio group, with what it means under its name; a described choice keeps room below it, so the next
+   choice stands apart *@
+<MudRadio T="T" Value="@Value" Color="Color.Primary" Class="@(Description == null ? null : "mb-3")">
+    @if (Description == null)
+    {
+        @Title
+    }
+    else
+    {
+        <div>
+            <MudText>@Title</MudText>
+            <MudText Typo="Typo.caption">@Description</MudText>
+        </div>
+    }
+</MudRadio>
+
+@code {
+    [Parameter, EditorRequired] public T? Value { get; set; }
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Description { get; set; }
+}
