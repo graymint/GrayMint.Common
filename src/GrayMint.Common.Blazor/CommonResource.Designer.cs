@@ -61,6 +61,15 @@ namespace GrayMint.Common.Blazor {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Access Denied!.
+        /// </summary>
+        public static string AccessDenied {
+            get {
+                return ResourceManager.GetString("AccessDenied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add New.
         /// </summary>
         public static string AddNew {
@@ -340,6 +349,15 @@ namespace GrayMint.Common.Blazor {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {first_item}-{last_item} of {all_items}.
+        /// </summary>
+        public static string PagerInfoFormat {
+            get {
+                return ResourceManager.GetString("PagerInfoFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The current month.
         /// </summary>
         public static string PeriodCurrentMounth {
@@ -471,6 +489,24 @@ namespace GrayMint.Common.Blazor {
         public static string Refresh {
             get {
                 return ResourceManager.GetString("Refresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server did not answer within {0} seconds..
+        /// </summary>
+        public static string RequestTimeoutFormat {
+            get {
+                return ResourceManager.GetString("RequestTimeoutFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rows per page:.
+        /// </summary>
+        public static string RowsPerPage {
+            get {
+                return ResourceManager.GetString("RowsPerPage", resourceCulture);
             }
         }
         

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DeleteWarning" xml:space="preserve">
+    <value>确定要删除所选{0}吗？</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="PeriodCurrentMounth" xml:space="preserve">
+    <value>本月</value>
+  </data>
+  <data name="PeriodLast24Hours" xml:space="preserve">
+    <value>过去 24 小时</value>
+  </data>
+  <data name="PeriodLast48Hours" xml:space="preserve">
+    <value>过去 48 小时</value>
+  </data>
+  <data name="PeriodLast72Hours" xml:space="preserve">
+    <value>过去 72 小时</value>
+  </data>
+  <data name="PeriodLast7Days" xml:space="preserve">
+    <value>过去 7 天</value>
+  </data>
+  <data name="PeriodLast31Days" xml:space="preserve">
+    <value>过去 31 天</value>
+  </data>
+  <data name="PeriodNothing" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="PeriodLastHour" xml:space="preserve">
+    <value>过去 1 小时</value>
+  </data>
+  <data name="PeriodToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="PeriodYesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="ItemAdded" xml:space="preserve">
+    <value>{0}已添加！</value>
+  </data>
+  <data name="ItemDeleted" xml:space="preserve">
+    <value>{0}已删除！</value>
+  </data>
+  <data name="ItemRemoved" xml:space="preserve">
+    <value>{0}已移除！</value>
+  </data>
+  <data name="ItemUpdated" xml:space="preserve">
+    <value>{0}已更新！</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>更新时间</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>详细信息</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>帮助</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="ShowDataPeriod" xml:space="preserve">
+    <value>用量时段</value>
+  </data>
+  <data name="AddNew" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NotSetDefault" xml:space="preserve">
+    <value>-（{0}）</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>警告！</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>从未</value>
+  </data>
+  <data name="ErrorCantFetchDataParam" xml:space="preserve">
+    <value>无法获取数据！{0}</value>
+  </data>
+  <data name="FreeMemory" xml:space="preserve">
+    <value>可用 {0}</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>禁用</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="IsEnabled" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Unlimitted" xml:space="preserve">
+    <value>无限制</value>
+  </data>
+  <data name="ExpirationDate" xml:space="preserve">
+    <value>到期日期</value>
+  </data>
+  <data name="ExpiresInDays" xml:space="preserve">
+    <value>剩余天数</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>已过期</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>普通</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="PriorityLowest" xml:space="preserve">
+    <value>最低</value>
+  </data>
+  <data name="TimeAgoSeconds" xml:space="preserve">
+    <value>{0} 秒前</value>
+  </data>
+  <data name="TimeAgoMinutes" xml:space="preserve">
+    <value>{0} 分钟前</value>
+  </data>
+  <data name="TimeAgoHours" xml:space="preserve">
+    <value>{0} 小时前</value>
+  </data>
+  <data name="TimeAgoDays" xml:space="preserve">
+    <value>{0} 天前</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>查看</value>
+  </data>
+  <data name="NoRecordsFound" xml:space="preserve">
+    <value>未找到任何项目。</value>
+  </data>
+  <data name="RowsPerPage" xml:space="preserve">
+    <value>每页行数：</value>
+  </data>
+  <data name="PagerInfoFormat" xml:space="preserve">
+    <value>第 {first_item}-{last_item} 条，共 {all_items} 条</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>访问被拒绝！</value>
+  </data>
+  <data name="RequestTimeoutFormat" xml:space="preserve">
+    <value>服务器未在 {0} 秒内响应。</value>
+  </data>
+</root>

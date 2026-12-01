@@ -49,7 +49,7 @@
                 _details = (string)Error.Data["log"]!;
 
             if (string.IsNullOrEmpty(_details) && statusCode == 403)
-                _details = "Access Denied!";
+                _details = CommonResource.AccessDenied;
         }
     }
 

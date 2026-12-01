@@ -25,7 +25,7 @@ public class RequestTimeoutHandler : DelegatingHandler
                 throw;
 
             throw new TimeoutException(
-                $"The server did not answer within {RequestTimeout.TotalSeconds} seconds.", ex);
+                string.Format(CommonResource.RequestTimeoutFormat, RequestTimeout.TotalSeconds), ex);
         }
     }
 }

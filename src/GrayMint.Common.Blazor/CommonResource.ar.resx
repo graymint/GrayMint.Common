@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DeleteWarning" xml:space="preserve">
+    <value>هل تريد بالتأكيد حذف ما حدّدته ({0})؟</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="PeriodCurrentMounth" xml:space="preserve">
+    <value>الشهر الحالي</value>
+  </data>
+  <data name="PeriodLast24Hours" xml:space="preserve">
+    <value>آخر 24 ساعة</value>
+  </data>
+  <data name="PeriodLast48Hours" xml:space="preserve">
+    <value>آخر 48 ساعة</value>
+  </data>
+  <data name="PeriodLast72Hours" xml:space="preserve">
+    <value>آخر 72 ساعة</value>
+  </data>
+  <data name="PeriodLast7Days" xml:space="preserve">
+    <value>آخر 7 أيام</value>
+  </data>
+  <data name="PeriodLast31Days" xml:space="preserve">
+    <value>آخر 31 يومًا</value>
+  </data>
+  <data name="PeriodNothing" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="PeriodLastHour" xml:space="preserve">
+    <value>الساعة الأخيرة</value>
+  </data>
+  <data name="PeriodToday" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="PeriodYesterday" xml:space="preserve">
+    <value>أمس</value>
+  </data>
+  <data name="ItemAdded" xml:space="preserve">
+    <value>تمت إضافة {0}!</value>
+  </data>
+  <data name="ItemDeleted" xml:space="preserve">
+    <value>تم حذف {0}!</value>
+  </data>
+  <data name="ItemRemoved" xml:space="preserve">
+    <value>تمت إزالة {0}!</value>
+  </data>
+  <data name="ItemUpdated" xml:space="preserve">
+    <value>تم تحديث {0}!</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>آخر تحديث</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>المساعدة</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>لا</value>
+  </data>
+  <data name="ShowDataPeriod" xml:space="preserve">
+    <value>فترة بيانات الاستخدام</value>
+  </data>
+  <data name="AddNew" xml:space="preserve">
+    <value>إضافة جديد</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NotSetDefault" xml:space="preserve">
+    <value>- ({0})</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>تحذير!</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>تنزيل</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>أبدًا</value>
+  </data>
+  <data name="ErrorCantFetchDataParam" xml:space="preserve">
+    <value>تعذّر جلب البيانات! {0}</value>
+  </data>
+  <data name="FreeMemory" xml:space="preserve">
+    <value>{0} حرة</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>المعرّف</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>معطّل</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>تعطيل</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>مفعّل</value>
+  </data>
+  <data name="IsEnabled" xml:space="preserve">
+    <value>مفعّل</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Unlimitted" xml:space="preserve">
+    <value>غير محدود</value>
+  </data>
+  <data name="ExpirationDate" xml:space="preserve">
+    <value>تاريخ الانتهاء</value>
+  </data>
+  <data name="ExpiresInDays" xml:space="preserve">
+    <value>الأيام حتى الانتهاء</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>منتهية الصلاحية</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>الأولوية</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>عادية</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>منخفضة</value>
+  </data>
+  <data name="PriorityLowest" xml:space="preserve">
+    <value>الأدنى</value>
+  </data>
+  <data name="TimeAgoSeconds" xml:space="preserve">
+    <value>منذ {0} ثانية</value>
+  </data>
+  <data name="TimeAgoMinutes" xml:space="preserve">
+    <value>منذ {0} دقيقة</value>
+  </data>
+  <data name="TimeAgoHours" xml:space="preserve">
+    <value>منذ {0} ساعة</value>
+  </data>
+  <data name="TimeAgoDays" xml:space="preserve">
+    <value>منذ {0} يوم</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="NoRecordsFound" xml:space="preserve">
+    <value>لم يُعثر على أي عناصر.</value>
+  </data>
+  <data name="RowsPerPage" xml:space="preserve">
+    <value>عدد الصفوف في الصفحة:</value>
+  </data>
+  <data name="PagerInfoFormat" xml:space="preserve">
+    <value>{first_item}-{last_item} من {all_items}</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>تم رفض الوصول!</value>
+  </data>
+  <data name="RequestTimeoutFormat" xml:space="preserve">
+    <value>لم يستجب الخادم خلال المهلة المحددة بالثواني: {0}.</value>
+  </data>
+</root>

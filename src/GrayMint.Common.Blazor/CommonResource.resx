@@ -294,5 +294,17 @@
 	<data name="NoRecordsFound" xml:space="preserve">
 	<value>No items found.</value>
   </data>
+  <data name="RowsPerPage" xml:space="preserve">
+    <value>Rows per page:</value>
+  </data>
+  <data name="PagerInfoFormat" xml:space="preserve">
+    <value>{first_item}-{last_item} of {all_items}</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Access Denied!</value>
+  </data>
+  <data name="RequestTimeoutFormat" xml:space="preserve">
+    <value>The server did not answer within {0} seconds.</value>
+  </data>
 </root>
 

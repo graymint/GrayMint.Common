@@ -46,11 +46,11 @@ else if (typeof(T) == typeof(DateTime) || typeof(T?) == typeof(DateTime?))
                    Required="@Required"
                    ReadOnly="@Readonly"
                    Editable="@true"
-                   Culture="@CultureInfo.CurrentUICulture"
-                   Placeholder="@(PlaceHolder ?? CultureInfo.CurrentUICulture.DateTimeFormat.ShortDatePattern)"
+                   Culture="@CultureInfo.CurrentCulture"
+                   Placeholder="@(PlaceHolder ?? CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern)"
                    HelperText="@HelperText"
                    HelperTextOnFocus="@HelperTextOnFocus"
-                   DateFormat="@CultureInfo.CurrentUICulture.DateTimeFormat.ShortDatePattern"
+                   DateFormat="@CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern"
                    Validation="@Validation"
                    Clearable="@(!Required)" />
 }

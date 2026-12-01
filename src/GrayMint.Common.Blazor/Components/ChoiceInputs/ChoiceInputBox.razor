@@ -21,7 +21,7 @@
                     @switch (_states[index])
                     {
                         case NumberChoiceState<T> number:
-                            <div class="pl-10 mb-3" style="width: 100%">
+                            <div class="ps-10 mb-3" style="width: 100%">
                                 <MudNumericField T="int?" @bind-Value="@number.Number" Label="@number.Choice.Label"
                                                  Variant="Variant.Outlined" Error="@(number.Error != null)"
                                                  ErrorText="@number.Error" Immediate />
@@ -29,7 +29,7 @@
                             <MudFlexBreak />
                             break;
                         case TextChoiceState<T> text:
-                            <div class="pl-10 mb-3" style="width: 100%">
+                            <div class="ps-10 mb-3" style="width: 100%">
                                 <MudTextField T="string" @bind-Value="@text.Text" Label="@text.Choice.Label"
                                               Placeholder="@text.Choice.Placeholder" Variant="Variant.Outlined"
                                               Error="@(text.Error != null)" ErrorText="@text.Error" Immediate />

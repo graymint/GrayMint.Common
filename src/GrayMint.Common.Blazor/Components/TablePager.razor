@@ -1,4 +1,4 @@
-﻿<MudTablePager LastIcon="@LastIcon" PageSizeOptions="@([10, 25, 50, 100])" InfoFormat="@InfoFormat" />
+﻿<MudTablePager LastIcon="@LastIcon" PageSizeOptions="@([10, 25, 50, 100])" InfoFormat="@InfoFormat" RowsPerPageString="@CommonResource.RowsPerPage" />
 
 @code {
     [CascadingParameter]
@@ -11,6 +11,6 @@
     // ReSharper disable once UnusedParameter.Global
     public static bool ShouldShow<T>(MudTable<T>? table) => true; // table?.GetFilteredItemsCount() > table?.RowsPerPage || true;
 
-    public string InfoFormat => ShowLastPageButton ? "{first_item}-{last_item} of {all_items}" : "{first_item}-{last_item}";
+    public string InfoFormat => ShowLastPageButton ? CommonResource.PagerInfoFormat : "{first_item}-{last_item}";
     private string LastIcon => ShowLastPageButton ? Icons.Material.Outlined.LastPage : "";
 }

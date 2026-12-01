@@ -340,6 +340,19 @@ nothing, and a box left as it was keeps its value as it was, with what the box c
 The app registers MudBlazor (`builder.Services.AddMudServices()`) and imports `GrayMint.Common.Blazor.Components` and
 its `PropertyLists` and `ChoiceInputs` namespaces in `_Imports.razor`.
 
+The library's own words (Cancel, Refresh, its pager, its messages) come in English, Arabic, Chinese (Simplified),
+French, German, Hindi, Italian, Persian, Portuguese (Portugal and Brazil), Russian, Spanish and Turkish, and follow the
+app's `CultureInfo.CurrentUICulture`; dates and numbers follow its `CurrentCulture`. An app that stays in one language
+sets its UI culture before it runs, or a browser's language picks the library's words:
+
+```csharp
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("en");
+await builder.Build().RunAsync();
+```
+
+For Arabic and Persian, the app wraps its layout in MudBlazor's `MudRTLProvider`; the components lay out from the
+start side.
+
 ## Development
 
 - `src/` — the packable libraries. Shared version and package metadata come from `src/Directory.Build.props`; each csproj declares only its `Description`, `TargetFramework`, and references.

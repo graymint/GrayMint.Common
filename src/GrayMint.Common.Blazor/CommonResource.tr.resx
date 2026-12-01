@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DeleteWarning" xml:space="preserve">
+    <value>Seçili {0} silinecek. Emin misiniz?</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="PeriodCurrentMounth" xml:space="preserve">
+    <value>Bu ay</value>
+  </data>
+  <data name="PeriodLast24Hours" xml:space="preserve">
+    <value>Son 24 saat</value>
+  </data>
+  <data name="PeriodLast48Hours" xml:space="preserve">
+    <value>Son 48 saat</value>
+  </data>
+  <data name="PeriodLast72Hours" xml:space="preserve">
+    <value>Son 72 saat</value>
+  </data>
+  <data name="PeriodLast7Days" xml:space="preserve">
+    <value>Son 7 gün</value>
+  </data>
+  <data name="PeriodLast31Days" xml:space="preserve">
+    <value>Son 31 gün</value>
+  </data>
+  <data name="PeriodNothing" xml:space="preserve">
+    <value>Hiçbiri</value>
+  </data>
+  <data name="PeriodLastHour" xml:space="preserve">
+    <value>Son bir saat</value>
+  </data>
+  <data name="PeriodToday" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="PeriodYesterday" xml:space="preserve">
+    <value>Dün</value>
+  </data>
+  <data name="ItemAdded" xml:space="preserve">
+    <value>{0} eklendi!</value>
+  </data>
+  <data name="ItemDeleted" xml:space="preserve">
+    <value>{0} silindi!</value>
+  </data>
+  <data name="ItemRemoved" xml:space="preserve">
+    <value>{0} kaldırıldı!</value>
+  </data>
+  <data name="ItemUpdated" xml:space="preserve">
+    <value>{0} güncellendi!</value>
+  </data>
+  <data name="LastUpdated" xml:space="preserve">
+    <value>Güncellendi</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Ayrıntılar</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Yardım</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Evet</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Hayır</value>
+  </data>
+  <data name="ShowDataPeriod" xml:space="preserve">
+    <value>Kullanım Dönemi</value>
+  </data>
+  <data name="AddNew" xml:space="preserve">
+    <value>Yeni Ekle</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="NotSetDefault" xml:space="preserve">
+    <value>- ({0})</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Uyarı!</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Hiçbir zaman</value>
+  </data>
+  <data name="ErrorCantFetchDataParam" xml:space="preserve">
+    <value>Veriler alınamadı! {0}</value>
+  </data>
+  <data name="FreeMemory" xml:space="preserve">
+    <value>{0} Boş</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Devre Dışı</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Devre Dışı Bırak</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="IsEnabled" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Unlimitted" xml:space="preserve">
+    <value>Sınırsız</value>
+  </data>
+  <data name="ExpirationDate" xml:space="preserve">
+    <value>Son Kullanma Tarihi</value>
+  </data>
+  <data name="ExpiresInDays" xml:space="preserve">
+    <value>Kalan Gün</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Süresi Doldu</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>Öncelik</value>
+  </data>
+  <data name="PriorityNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="PriorityLowest" xml:space="preserve">
+    <value>En Düşük</value>
+  </data>
+  <data name="TimeAgoSeconds" xml:space="preserve">
+    <value>{0} saniye önce</value>
+  </data>
+  <data name="TimeAgoMinutes" xml:space="preserve">
+    <value>{0} dakika önce</value>
+  </data>
+  <data name="TimeAgoHours" xml:space="preserve">
+    <value>{0} saat önce</value>
+  </data>
+  <data name="TimeAgoDays" xml:space="preserve">
+    <value>{0} gün önce</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Görüntüle</value>
+  </data>
+  <data name="NoRecordsFound" xml:space="preserve">
+    <value>Öğe bulunamadı.</value>
+  </data>
+  <data name="RowsPerPage" xml:space="preserve">
+    <value>Sayfa başına satır:</value>
+  </data>
+  <data name="PagerInfoFormat" xml:space="preserve">
+    <value>{first_item}-{last_item} / {all_items}</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Erişim Reddedildi!</value>
+  </data>
+  <data name="RequestTimeoutFormat" xml:space="preserve">
+    <value>Sunucu {0} saniye içinde yanıt vermedi.</value>
+  </data>
+</root>
