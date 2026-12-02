@@ -92,7 +92,7 @@ else
                   Style="@StyleValue"
                   Converter="@_converter"
                   Validation="@Validation"
-                  wrap="@UseWrap"
+                  wrap="@UseWrap" dir="@TextDirection"
                   spellcheck="@UseSpellCheck" data-gramm="@UseSpellCheck" data-enable-grammarly="@UseSpellCheck" />
 }
 
@@ -101,6 +101,7 @@ else
     private string? _copyTextIcon = Icons.Material.Outlined.ContentCopy;
     private bool UseSpellCheck => !IsCode;
     private bool UseWrap => Wrap ?? IsCode;
+    private string? TextDirection => IsCode ? "ltr" : null; // code reads left to right in a right-to-left page too
     private string? StyleValue => IsCode ? "font-family: Courier New, Courier, monospace; font-size: small; overflow: auto" : null;
     private int LinesValue => Lines ?? (IsCode ? 10 : 1);
     private string? LabelValue => ShowLabel ? Label : null;
