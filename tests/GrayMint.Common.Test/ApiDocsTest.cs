@@ -63,6 +63,27 @@ public class ApiDocsTest : TestBase
     }
 
     [TestMethod]
+    public void Parameter_has_the_words_of_what_it_binds_to()
+    {
+        var search = Operation("/api/items/search", "get");
+        var parameters = search["parameters"]?.AsArray() ?? [];
+
+        // a field of an object taken from the query: the property's words
+        Assert.AreEqual("Items whose name starts with this.", (string?)Parameter("Name")?["description"]);
+        Assert.AreEqual("Items of this size alone.", (string?)Parameter("Size")?["description"]);
+
+        // a header named apart from its parameter: the parameter's words
+        Assert.AreEqual("The ETag of the list a search answered before.",
+            (string?)Parameter("If-None-Match")?["description"]);
+
+        JsonNode? Parameter(string name)
+        {
+            return parameters.FirstOrDefault(x => (string?)x?["name"] == name)
+                   ?? throw new AssertFailedException($"{name} is not a parameter of the search.");
+        }
+    }
+
+    [TestMethod]
     public void Only_an_operation_that_takes_a_token_asks_for_one()
     {
         Assert.IsNotNull(Operation("/api/items/{itemId}", "get")["security"]?[0]?["Bearer"]);

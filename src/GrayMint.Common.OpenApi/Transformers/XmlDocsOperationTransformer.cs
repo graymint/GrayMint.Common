@@ -1,5 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc.Controllers;
+﻿using System.Reflection;
+using Microsoft.AspNetCore.Mvc.ApiExplorer;
+using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 
@@ -20,14 +23,8 @@ internal sealed class XmlDocsOperationTransformer : IOpenApiOperationTransformer
         operation.Summary ??= XmlDocs.Summary(method);
         operation.Description ??= XmlDocs.Remarks(method);
 
-        var parameters = method.GetParameters();
         foreach (var parameter in (operation.Parameters ?? []).OfType<OpenApiParameter>())
-        {
-            var parameterInfo = parameters.FirstOrDefault(x =>
-                string.Equals(x.Name, parameter.Name, StringComparison.OrdinalIgnoreCase));
-
-            parameter.Description ??= XmlDocs.Parameter(parameterInfo);
-        }
+            parameter.Description ??= Describe(parameter, context.Description, method);
 
         if (operation.RequestBody is OpenApiRequestBody requestBody)
         {
@@ -44,5 +41,24 @@ internal sealed class XmlDocsOperationTransformer : IOpenApiOperationTransformer
             okResponse.Description = returns;
 
         return Task.CompletedTask;
+    }
+
+    // A parameter's words are those of what it binds to: the action's own parameter, also where its name in the request
+    // is another ([FromHeader(Name = "If-Match")] string? ifMatch), or the property of an object the action takes from
+    // the query ([FromQuery] ListRequest request, whose Name is the query's "Name")
+    private static string? Describe(OpenApiParameter parameter, ApiDescription description, MethodInfo method)
+    {
+        var apiParameter = description.ParameterDescriptions.FirstOrDefault(x =>
+            string.Equals(x.Name, parameter.Name, StringComparison.OrdinalIgnoreCase));
+
+        if (apiParameter?.ModelMetadata is { MetadataKind: ModelMetadataKind.Property, ContainerType: { } container } metadata &&
+            container.GetProperty(metadata.PropertyName ?? "") is { } property)
+            return XmlDocs.Summary(property);
+
+        if (apiParameter?.ParameterDescriptor is ControllerParameterDescriptor { ParameterInfo: { } parameterInfo })
+            return XmlDocs.Parameter(parameterInfo);
+
+        return XmlDocs.Parameter(method.GetParameters().FirstOrDefault(x =>
+            string.Equals(x.Name, parameter.Name, StringComparison.OrdinalIgnoreCase)));
     }
 }

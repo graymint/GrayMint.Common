@@ -121,6 +121,64 @@
         ]
       }
     },
+    "/api/items/search": {
+      "get": {
+        "tags": [
+          "Items"
+        ],
+        "summary": "Find items",
+        "operationId": "Items_Search",
+        "parameters": [
+          {
+            "name": "Name",
+            "in": "query",
+            "description": "Items whose name starts with this.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "Size",
+            "in": "query",
+            "description": "Items of this size alone.",
+            "schema": {
+              "$ref": "#/components/schemas/ItemSize"
+            },
+            "x-position": 2
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "description": "The ETag of the list a search answered before.",
+            "schema": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "x-position": 3
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListResultOfItem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/items/count": {
       "get": {
         "tags": [

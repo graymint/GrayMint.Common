@@ -177,7 +177,7 @@ The document says what NSwag's own document said, so a client generated from it 
 
 #### Its words come from the doc comments
 
-The document takes its words from the app's doc comments and its packages': an action's summary, remarks, parameters, body and `<returns>`; a type's and a property's summary, and an enum's values with theirs; and a section's, a controller's summary and remarks. ASP.NET Core's own reader of them works only for an `AddOpenApi` call in the app's project, which this package makes for it. An action with `[AllowAnonymous]` asks for no token.
+The document takes its words from the app's doc comments and its packages': an action's summary, remarks, parameters, body and `<returns>`, where a parameter's words are those of what it binds to (its `<param>`, also for a header named apart, as `[FromHeader(Name = "If-Match")] string? ifMatch`, and a property's summary for a field of an object taken from the query, as `[FromQuery] ListRequest request`); a type's and a property's summary, and an enum's values with theirs; and a section's, a controller's summary and remarks. ASP.NET Core's own reader of them works only for an `AddOpenApi` call in the app's project, which this package makes for it. An action with `[AllowAnonymous]` asks for no token.
 
 ```csharp
 builder.Services.AddGrayMintOpenApi(new AddOpenApiOptions {

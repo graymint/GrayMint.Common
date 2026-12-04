@@ -53,6 +53,18 @@ public class ItemsController : ControllerBase
     }
 
     /// <summary>
+    /// Find items
+    /// </summary>
+    /// <param name="request">The search.</param>
+    /// <param name="ifNoneMatch">The ETag of the list a search answered before.</param>
+    [HttpGet("search")]
+    public ListResult<Item> Search([FromQuery] ItemSearchRequest request,
+        [FromHeader(Name = "If-None-Match")] string? ifNoneMatch = null)
+    {
+        return new ListResult<Item> { Items = [], TotalCount = 0 };
+    }
+
+    /// <summary>
     /// Count the items
     /// </summary>
     /// <remarks>
