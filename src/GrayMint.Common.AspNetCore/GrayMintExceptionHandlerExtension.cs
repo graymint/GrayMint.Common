@@ -20,7 +20,17 @@ public static class GrayMintExceptionHandlerExtension
             {
                 await next.Invoke(context);
             }
-            // a started response can't take a status any more, so the server logs the exception and aborts it
+            // a request aborted, its response started or not: its caller left (or the server's stop cut it off), no fault of
+            // the code's, and no one reads an answer, so it gets none, as ASP.NET Core's own exception handler does (499)
+            catch (Exception ex) when (IsAborted(context, ex))
+            {
+                if (!context.Response.HasStarted)
+                    context.Response.StatusCode = StatusCodes.Status499ClientClosedRequest;
+
+                logger.Log(LogLevel.Information, ex, "The request was aborted before its answer: {Message}", ex.Message);
+            }
+            // a started response can't take a status any more, so the server logs the exception and aborts it. The exception
+            // is logged with its status set, before its answer is written, which a caller that leaves meanwhile can break.
             catch (ApiException ex) when (!context.Response.HasStarted)
             {
                 var apiError = ex.ToApiError();
@@ -29,29 +39,38 @@ public static class GrayMintExceptionHandlerExtension
                 var errorJson = apiError.ToJson();
                 context.Response.ContentType = MediaTypeNames.Application.Json;
                 context.Response.StatusCode = ex.StatusCode;
-                await context.Response.WriteAsync(errorJson);
-
                 logger.Log(GetLogLevel(ex.StatusCode), ex, "{Message}. ErrorInfo: {ErrorInfo}", ex.Message, errorJson);
+
+                await context.Response.WriteAsync(errorJson);
             }
             catch (Exception ex) when (!context.Response.HasStarted)
             {
                 var statusCode = GetStatusCode(ex);
-                context.Response.StatusCode = statusCode ?? (int)HttpStatusCode.BadRequest;
-
                 var apiError = ex.ToApiError();
                 apiError = ApplyRootNamespace(apiError, appExceptionOptions.Value.RootNamespace);
 
                 var errorJson = apiError.ToJson();
                 context.Response.ContentType = MediaTypeNames.Application.Json;
-                await context.Response.WriteAsync(errorJson);
-
+                context.Response.StatusCode = statusCode ?? (int)HttpStatusCode.BadRequest;
                 logger.Log(GetLogLevel(statusCode), ex, "{Message}. ErrorInfo: {ErrorInfo}", ex.Message, errorJson);
+
+                await context.Response.WriteAsync(errorJson);
             }
+        }
+
+        // the request aborted, and the exception what the abort causes: a cancellation, or a stream that broke. Kestrel tells
+        // the abort on the thread pool, so a stream's failure can come first: it is then answered and logged as any other
+        // exception, as by ASP.NET Core's own handler
+        private static bool IsAborted(HttpContext context, Exception ex)
+        {
+            return ex is OperationCanceledException or IOException && context.RequestAborted.IsCancellationRequested;
         }
 
         // null for an exception the app doesn't name a status for, which answers 400
         private static int? GetStatusCode(Exception ex)
         {
+            // a request the server refused to read, as the caller sent it (its body cut short, too slow or too large)
+            if (ex is BadHttpRequestException badRequest) return badRequest.StatusCode;
             if (NotExistsException.Is(ex)) return (int)HttpStatusCode.NotFound;
             if (AlreadyExistsException.Is(ex)) return (int)HttpStatusCode.Conflict;
             if (ex is UnauthorizedAccessException || ex.InnerException is UnauthorizedAccessException)

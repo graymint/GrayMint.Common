@@ -87,7 +87,7 @@ await GrayMintApp.RunAsync(app, args);                                          
 
 ### Exceptions that speak HTTP
 
-Throw domain exceptions anywhere; the middleware maps them to the right status code and a consistent JSON `ApiError` body — `NotExistsException` → 404, `AlreadyExistsException` → 409, `UnauthorizedAccessException` → 403, `AuthenticationException` → 401. On the client side, `ApiClientBase` and `ApiException` reverse the mapping, so a typed client (e.g. NSwag-generated) can rethrow the server's original error type.
+Throw domain exceptions anywhere; the middleware maps them to the right status code and a consistent JSON `ApiError` body — `NotExistsException` → 404, `AlreadyExistsException` → 409, `UnauthorizedAccessException` → 403, `AuthenticationException` → 401, ASP.NET Core's `BadHttpRequestException` (a body cut short, too slow or too large) → its own status. A client error is logged as Information and any other exception as Error. A request its caller aborted gets no answer, 499 if none had started, and is logged as Information. On the client side, `ApiClientBase` and `ApiException` reverse the mapping, so a typed client (e.g. NSwag-generated) can rethrow the server's original error type.
 
 ```csharp
 // Server: just throw
