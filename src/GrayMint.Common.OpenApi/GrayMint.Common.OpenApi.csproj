@@ -12,10 +12,10 @@
   <ItemGroup>
     <!-- .NET's own OpenAPI generator, on Microsoft.OpenApi 3; an app runs the one of its own .NET, as Microsoft's
          build-time document tool loads it too -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
     <!-- the core package: this one serves only Scalar's page, and Scalar.AspNetCore.Microsoft would add nothing but
          its own pin on Microsoft.AspNetCore.OpenApi -->
-    <PackageReference Include="Scalar.AspNetCore" Version="3.4.3" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.4.4" />
     <!-- reads the doc comments an app ships beside its assemblies, for the document's words -->
     <PackageReference Include="Namotion.Reflection" Version="3.5.1" />
   </ItemGroup>
