@@ -19,6 +19,7 @@ public class InputBoxParams<T>
     public string TrueText { get; set; } = CommonResource.Yes;
     public string FalseText { get; set; } = CommonResource.No;
     public bool IsCode { get; set; }
+    public bool IsJson { get; set; }
     public bool? ShowCopyTextButton { get; set; }
     public bool ShowInputLabel { get; set; }
     public bool? Wrap { get; set; }

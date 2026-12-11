@@ -84,6 +84,21 @@ public class SuperComponentBase : ComponentBase, IDisposable
         return GenericInputBox<T>.ShowAsync(DialogService, parameters);
     }
 
+    // a text with JSON in it, read-only, indented and colored, with its copy button
+    public Task ShowJsonBox(string title, string? text)
+    {
+        return ShowInputBox(new InputBoxParams<string?>
+        {
+            Title = title,
+            Value = text,
+            Readonly = true,
+            Required = false,
+            IsJson = true,
+            MaxWidth = MaxWidth.Medium,
+            CancelIfNoChange = false
+        });
+    }
+
     public async Task ShowException(Exception ex, string? helpUrl = null)
     {
         StateHasChanged(); //let the UI update before showing the dialog

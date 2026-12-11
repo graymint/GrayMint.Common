@@ -1,0 +1,74 @@
+@inject IJSRuntime JsRuntime
+
+@* A text with JSON in it as a JSON formatter shows it, read-only, with a button that copies it as shown (JsonFormatter).
+   Each color is the theme's own, mixed with its text color, so it reads on a light page and on a dark one. *@
+<style>
+    .gm-json { position: relative; }
+    .gm-json pre {
+        margin: 0;
+        padding: 8px 40px 8px 12px;
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        border-radius: var(--mud-default-borderradius);
+        background-color: var(--mud-palette-background-gray);
+        color: var(--mud-palette-text-primary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+    }
+    .gm-json .k { color: color-mix(in srgb, var(--mud-palette-primary) 75%, var(--mud-palette-text-primary)); }
+    .gm-json .s { color: color-mix(in srgb, var(--mud-palette-success) 45%, var(--mud-palette-text-primary)); }
+    .gm-json .n { color: color-mix(in srgb, var(--mud-palette-info) 60%, var(--mud-palette-text-primary)); }
+    .gm-json .b { color: color-mix(in srgb, var(--mud-palette-secondary) 55%, var(--mud-palette-text-primary)); }
+    .gm-json .z { color: var(--mud-palette-text-secondary); }
+    .gm-json .gm-json-copy { position: absolute; top: 4px; right: 4px; }
+</style>
+<div class="gm-json @Class" dir="ltr">
+    <pre style="max-height: @MaxHeight">@((MarkupString)_format.Html)</pre>
+    @if (ShowCopyButton)
+    {
+        <MudIconButton Class="gm-json-copy" Size="@Size.Small" Icon="@_copyIcon" OnClick="@CopyToClipboard" />
+    }
+</div>
+
+@code {
+    private JsonFormat _format = JsonFormatter.Format(null);
+    private string? _formattedText;
+    private string _copyIcon = Icons.Material.Outlined.ContentCopy;
+
+    [Parameter] public string? Text { get; set; }
+    [Parameter] public string MaxHeight { get; set; } = "60vh";
+    [Parameter] public bool ShowCopyButton { get; set; } = true;
+    [Parameter] public string? Class { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+
+        // once per text, not on each render
+        if (Text == _formattedText)
+            return;
+
+        _format = JsonFormatter.Format(Text);
+        _formattedText = Text;
+    }
+
+    private async Task CopyToClipboard()
+    {
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("navigator.clipboard.writeText", _format.Text);
+        }
+        catch (JSException)
+        {
+            // the browser refused the clipboard, as on a page without focus; the text is still there to select
+            return;
+        }
+
+        _copyIcon = Icons.Material.Outlined.Done;
+        StateHasChanged();
+        await Task.Delay(3000);
+        _copyIcon = Icons.Material.Outlined.ContentCopy;
+    }
+}

@@ -1,6 +1,7 @@
 ﻿@using System.Globalization
 @using GrayMint.Common.Blazor.Components.SelectProviders
 @using GrayMint.Common.Blazor.Components.GenericSelects
+@using GrayMint.Common.Blazor.Components.JsonViews
 @using GrayMint.Common.Blazor.Utils
 @inject IJSRuntime JsRuntime;
 @typeparam T;
@@ -73,6 +74,10 @@ else if (typeof(T) == typeof(bool) || typeof(T?) == typeof(bool?))
         }
     </MudRadioGroup>
 }
+else if (IsJson && Readonly)
+{
+    <JsonView Text="@Value?.ToString()" Class="@Class" MaxHeight="@JsonMaxHeight" ShowCopyButton="@(ShowCopyTextButton != false)" />
+}
 else
 {
     <MudTextField Variant="@Variant"
@@ -99,13 +104,16 @@ else
 
 @code {
     private string? _copyTextIcon = Icons.Material.Outlined.ContentCopy;
-    private bool UseSpellCheck => !IsCode;
-    private bool UseWrap => Wrap ?? IsCode;
-    private string? TextDirection => IsCode ? "ltr" : null; // code reads left to right in a right-to-left page too
-    private string? StyleValue => IsCode ? "font-family: Courier New, Courier, monospace; font-size: small; overflow: auto" : null;
-    private int LinesValue => Lines ?? (IsCode ? 10 : 1);
+    private bool IsCodeValue => IsCode || IsJson;
+    private bool UseSpellCheck => !IsCodeValue;
+    private bool UseWrap => Wrap ?? IsCodeValue;
+    private string? TextDirection => IsCodeValue ? "ltr" : null; // code reads left to right in a right-to-left page too
+    private string? StyleValue => IsCodeValue ? "font-family: Courier New, Courier, monospace; font-size: small; overflow: auto" : null;
+    private int LinesValue => Lines ?? (IsCodeValue ? 10 : 1);
     private string? LabelValue => ShowLabel ? Label : null;
-    private Variant Variant => IsCode ? Variant.Filled : Variant.Text;
+    private Variant Variant => IsCodeValue ? Variant.Filled : Variant.Text;
+    // Lines caps a JSON view's height, a line being 1.5em of its font, with its padding; without them it takes up to 60% of the window
+    private string JsonMaxHeight => Lines == null ? "60vh" : string.Create(CultureInfo.InvariantCulture, $"calc({Lines * 1.5}em + 16px)");
     private readonly GenericConverter _converter = new();
 
     [Parameter] public string? Class { get; set; }
@@ -121,6 +129,8 @@ else
     [Parameter] public string TrueText { get; set; } = CommonResource.Yes;
     [Parameter] public string FalseText { get; set; } = CommonResource.No;
     [Parameter] public bool IsCode { get; set; }
+    // a JSON text, indented and colored when read-only (JsonView); edited as code
+    [Parameter] public bool IsJson { get; set; }
     [Parameter] public bool? ShowCopyTextButton { get; set; }
     [Parameter] public bool? Wrap { get; set; }
     [Parameter] public bool Readonly { get; set; }
@@ -132,14 +142,14 @@ else
     protected override async Task OnInitializedAsync()
     {
         await base.OnInitializedAsync();
-        if (ShowCopyTextButton == false || (ShowCopyTextButton == null && !IsCode))
+        if (ShowCopyTextButton == false || (ShowCopyTextButton == null && !IsCodeValue))
             _copyTextIcon = null;
     }
 
     protected override void OnParametersSet()
     {
         base.OnParametersSet();
-        ShowCopyTextButton ??= IsCode;
+        ShowCopyTextButton ??= IsCodeValue;
         _converter.Label = Label;
     }
 
