@@ -9,7 +9,7 @@ namespace GrayMint.Common.Blazor.Components.JsonViews;
 // A text as a JSON formatter shows it: each JSON block in it, from a line that starts with { or [ to its closing bracket,
 // indented, with each token in a span of its kind, and the rest as it came. A block that is not JSON stays as it came, so
 // a log's own lines and a body that only looks like JSON are shown as written. Done in C# in one pass, so the page loads
-// no script for it and gets the HTML in one piece.
+// no script for it and gets the HTML in one piece. Only the view is formatted: JsonView copies the text as it came.
 public static class JsonFormatter
 {
     // a longer text is shown as it came: formatting it would hold the page
@@ -21,33 +21,29 @@ public static class JsonFormatter
     {
         Indented = true,
         NewLine = "\n",
-        // the text is read by a person and never run: &, <, ' and letters beyond ASCII show as themselves, not as &
+        // the text is read by a person and never run: &, <, ' and letters beyond ASCII show as themselves, not as escape codes
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
     };
 
-    public static JsonFormat Format(string? text)
+    public static string ToHtml(string? text)
     {
         if (string.IsNullOrEmpty(text))
-            return new JsonFormat { Text = string.Empty, Html = string.Empty };
+            return string.Empty;
 
+        var html = new StringBuilder(text.Length * 3);
         if (text.Length > MaxLength)
         {
-            var encoded = new StringBuilder(text.Length + 256);
-            AppendEncoded(encoded, text);
-            return new JsonFormat { Text = text, Html = encoded.ToString() };
+            AppendEncoded(html, text);
+            return html.ToString();
         }
 
-        var plain = new StringBuilder(text.Length * 2);
-        var html = new StringBuilder(text.Length * 3);
         var index = 0;
         while (index < text.Length)
         {
             var start = SkipSpaces(text, index);
             if (start < text.Length && (text[start] is '{' or '[') && TryFormatBlock(text, start, out var block, out var blockEnd))
             {
-                var indent = text.AsSpan(index, start - index);
-                plain.Append(indent).Append(block);
-                AppendEncoded(html, indent);
+                AppendEncoded(html, text.AsSpan(index, start - index));
                 AppendColored(html, block);
                 index = blockEnd;
                 continue;
@@ -55,13 +51,11 @@ public static class JsonFormatter
 
             var lineEnd = text.IndexOf('\n', index);
             lineEnd = lineEnd < 0 ? text.Length : lineEnd + 1;
-            var line = text.AsSpan(index, lineEnd - index);
-            plain.Append(line);
-            AppendEncoded(html, line);
+            AppendEncoded(html, text.AsSpan(index, lineEnd - index));
             index = lineEnd;
         }
 
-        return new JsonFormat { Text = plain.ToString(), Html = html.ToString() };
+        return html.ToString();
     }
 
     // the block that starts at start, indented, when it is JSON; end is where it ends in the text

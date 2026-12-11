@@ -1,7 +1,9 @@
 @inject IJSRuntime JsRuntime
 
-@* A text with JSON in it as a JSON formatter shows it, read-only, with a button that copies it as shown (JsonFormatter).
-   Each color is the theme's own, mixed with its text color, so it reads on a light page and on a dark one. *@
+@* A text with JSON in it as a JSON formatter shows it, read-only (JsonFormatter), with a button that copies the text as it
+   came, the raw JSON a provider or a webhook sent, never the indented one on screen (owner, 2026-12-11: "make sure copy
+   paste bring raw json, not formatted"). Each color is the theme's own, mixed with its text color, so it reads on a
+   light page and on a dark one. *@
 <style>
     .gm-json { position: relative; }
     .gm-json pre {
@@ -25,7 +27,7 @@
     .gm-json .gm-json-copy { position: absolute; top: 4px; right: 4px; }
 </style>
 <div class="gm-json @Class" dir="ltr">
-    <pre style="max-height: @MaxHeight">@((MarkupString)_format.Html)</pre>
+    <pre style="max-height: @MaxHeight">@((MarkupString)_html)</pre>
     @if (ShowCopyButton)
     {
         <MudIconButton Class="gm-json-copy" Size="@Size.Small" Icon="@_copyIcon" OnClick="@CopyToClipboard" />
@@ -33,7 +35,7 @@
 </div>
 
 @code {
-    private JsonFormat _format = JsonFormatter.Format(null);
+    private string _html = string.Empty;
     private string? _formattedText;
     private string _copyIcon = Icons.Material.Outlined.ContentCopy;
 
@@ -50,7 +52,7 @@
         if (Text == _formattedText)
             return;
 
-        _format = JsonFormatter.Format(Text);
+        _html = JsonFormatter.ToHtml(Text);
         _formattedText = Text;
     }
 
@@ -58,7 +60,7 @@
     {
         try
         {
-            await JsRuntime.InvokeVoidAsync("navigator.clipboard.writeText", _format.Text);
+            await JsRuntime.InvokeVoidAsync("navigator.clipboard.writeText", Text ?? string.Empty);
         }
         catch (JSException)
         {

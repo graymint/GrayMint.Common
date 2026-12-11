@@ -338,9 +338,10 @@ nothing, and a box left as it was keeps its value as it was, with what the box c
 ```
 
 A JSON text, such as a provider's answer or a log with JSON bodies in it, opens read-only with `ShowJsonBox`, or shows
-in place as a `JsonView` (namespace `GrayMint.Common.Blazor.Components.JsonViews`): each block from a line that starts with `{` or `[` is indented and colored with the theme's
-colors, on a light page and a dark one, and its button copies it as shown. Text that is not JSON stays as written. The
-formatting runs in C#, with no script to load; a text over 256 KB shows uncolored.
+in place as a `JsonView` (namespace `GrayMint.Common.Blazor.Components.JsonViews`): each block from a line that starts
+with `{` or `[` is indented and colored with the theme's colors, on a light page and a dark one. Text that is not JSON
+stays as written. Its button copies the text as it came, the raw JSON, never the indented view. The formatting runs in
+C#, with no script to load; a text over 256 KB shows uncolored.
 
 ```razor
 <MudIconButton Icon="@Icons.Material.Outlined.DataObject" OnClick="@(() => ShowJsonBox("Payload", _payload))" />
