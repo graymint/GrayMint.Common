@@ -241,4 +241,7 @@
   <data name="RequestTimeoutFormat" xml:space="preserve">
     <value>سرور در {0} ثانیه پاسخی نداد.</value>
   </data>
+  <data name="EditFormat" xml:space="preserve">
+    <value>ویرایش {0}</value>
+  </data>
 </root>

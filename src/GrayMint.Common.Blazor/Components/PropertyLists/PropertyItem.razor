@@ -4,7 +4,7 @@
 @using GrayMint.Common.Blazor.Components.SelectProviders
 @using GrayMint.Common.Blazor.Utils
 @typeparam T;
-<div class="row mb-4">
+<div class="@(IsEditable ? "row property-editable mb-4" : "row mb-4")">
     <div class="property-name">
         @if (LabelContent == null)
         {
@@ -17,6 +17,18 @@
         else
         {
             @LabelContent
+        }
+
+        @* The pencil at the label's end, right before the ":": a list's pencils stand in one line, next to where the values
+           start, and a row that can't be edited needs no room for one, so the values start in one line as they are. *@
+        @if (IsEditable)
+        {
+            <span class="property-edit">
+                <MudTooltip Text="@string.Format(CommonResource.EditFormat, Label)">
+                    <MudIconButton Color="@Color.Primary" Size="@Size.Small" Icon="@Icons.Material.Filled.Edit" OnClick="@OnEditInternal"
+                                   aria-label="@string.Format(CommonResource.EditFormat, Label)" />
+                </MudTooltip>
+            </span>
         }
     </div>
 
@@ -43,6 +55,13 @@
                         <MudLink Style="vertical-align: middle;" Href="@Href" Typo="Typo.caption">@ValueText</MudLink>
                     }
                 }
+                else if (IsEditable)
+                {
+                    @* the value opens its editor too, as its pencil does; the pencil stays the keyboard's way in *@
+                    <span class="property-value-edit" @onclick="@OnEditInternal">
+                        <MudText Style="vertical-align: middle;" Color="@ValueTextColor" Typo="Typo.caption">@ValueText</MudText>
+                    </span>
+                }
                 else
                 {
                     <MudText Style="vertical-align: middle;" Color="@ValueTextColor" Typo="Typo.caption">@ValueText</MudText>
@@ -52,13 +71,6 @@
         else
         {
             @ValueContent
-        }
-
-        @if (!Readonly && (OnClickEdit.HasDelegate || ValueChanged.HasDelegate))
-        {
-            @* <MudText Typo="Typo.caption" Style="font-size: small"  Class="mx-2">(<MudLink OnClick="@OnEditInternal" Typo="Typo.caption">@CommonResource.EditProperty</MudLink>)</MudText> *@
-            <MudIconButton Style="margin-top: -1px" Color="@Color.Primary"
-                           Size="@Size.Small" Icon="@Icons.Material.Filled.Edit" OnClick="@OnEditInternal" />
         }
 
         @if (HelpUrl != null)
@@ -136,6 +148,42 @@
     .row .property-status {
         grid-area: property-status;
     }
+
+    /* The pencil at the label column's end, so the pencils of a list stand in one line before the ":", centred on the
+       label's first line without making the row taller than one with no pencil. */
+    .row .property-edit {
+        flex: none;
+        margin-inline-start: auto;
+        padding-inline-start: 4px;
+    }
+
+    .row .property-edit .mud-icon-button {
+        margin-block: -5px;
+    }
+
+    /* a phone's row, the label over its value: the pencil right after the label, rather than across the line */
+    @@media (max-width: 400px) {
+        .row .property-edit {
+            margin-inline-start: 2px;
+        }
+    }
+
+    .row .property-value-edit {
+        cursor: pointer;
+    }
+
+    /* the row lights up under the pointer, as a whole that one click on its value or pencil edits; the shadow widens the
+       light without moving the row's content */
+    @@media (hover: hover) {
+        .row.property-editable {
+            border-radius: 4px;
+        }
+
+        .row.property-editable:hover {
+            background-color: var(--mud-palette-action-default-hover);
+            box-shadow: 0 0 0 6px var(--mud-palette-action-default-hover);
+        }
+    }
 </style>
 
 
@@ -176,6 +224,8 @@
 
     private readonly WaitState _isWorking = new();
     private GenericSelectItem? _selectItem;
+
+    private bool IsEditable => !Readonly && (OnClickEdit.HasDelegate || ValueChanged.HasDelegate);
 
     protected override async Task OnParametersSetAsync()
     {
