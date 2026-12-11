@@ -151,6 +151,12 @@
   <data name="Download" xml:space="preserve">
     <value>İndir</value>
   </data>
+  <data name="Upload" xml:space="preserve">
+    <value>Yükle</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Kapat</value>
   </data>

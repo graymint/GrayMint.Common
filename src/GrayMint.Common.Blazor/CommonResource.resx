@@ -210,6 +210,12 @@
 	<data name="Download" xml:space="preserve">
     <value>Download</value>
   </data>
+    <data name="Upload" xml:space="preserve">
+        <value>Upload</value>
+    </data>
+    <data name="Remove" xml:space="preserve">
+        <value>Remove</value>
+    </data>
 	<data name="Close" xml:space="preserve">
     <value>Close</value>
   </data>

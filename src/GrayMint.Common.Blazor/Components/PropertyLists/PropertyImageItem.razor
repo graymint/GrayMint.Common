@@ -1,0 +1,119 @@
+﻿@* An image's row of a PropertyList: the image as it is now, Upload to pick another from the device and Remove to take it away,
+   each saved at once by the caller, as a PropertyItem's value is. The picture is made smaller in the browser first, to at most
+   MaxWidth × MaxHeight, so a phone's photo goes as a small image; an OnUpload or OnRemove that fails throws, and the row says
+   why and keeps the image it had. *@
+<PropertyItem T="string" Label="@Label" Readonly="@true" InProgress="@_isWorking.IsBusy" ValueContent="@ImageContent"
+              StatusMessage="@HelperText" StatusColor="@Color.Default" />
+
+@code {
+    [Inject] private ISnackbar Snackbar { get; set; } = null!;
+    [Inject] private IDialogService DialogService { get; set; } = null!;
+
+    [Parameter, EditorRequired] public string Label { get; set; } = null!;
+
+    /// <summary>The image now, or null where there is none.</summary>
+    [Parameter] public string? ImageUrl { get; set; }
+
+    [Parameter] public EventCallback<PropertyImageFile> OnUpload { get; set; }
+    [Parameter] public EventCallback OnRemove { get; set; }
+    [Parameter] public string? HelperText { get; set; }
+    [Parameter] public bool Readonly { get; set; }
+    [Parameter] public string UploadText { get; set; } = CommonResource.Upload;
+    [Parameter] public string RemoveText { get; set; } = CommonResource.Remove;
+    [Parameter] public string NullText { get; set; } = CommonResource.NotSet;
+
+    /// <summary>What the device's file picker offers.</summary>
+    [Parameter] public string Accept { get; set; } = "image/png,image/jpeg,image/gif,image/webp";
+
+    /// <summary>What the browser makes of the picture: PNG keeps a logo's transparent parts.</summary>
+    [Parameter] public string Format { get; set; } = "image/png";
+
+    [Parameter] public int MaxWidth { get; set; } = 512;
+    [Parameter] public int MaxHeight { get; set; } = 512;
+
+    /// <summary>How tall the image shows in the row.</summary>
+    [Parameter] public int ImageHeight { get; set; } = 48;
+
+    // the most read from the browser once it is made smaller: far above what MaxWidth × MaxHeight takes
+    private const long MaxReadSize = 8 * 1024 * 1024;
+
+    private readonly WaitState _isWorking = new();
+
+    // the image over its buttons, which stand side by side even in a narrow column
+    private RenderFragment ImageContent => __builder =>
+    {
+        <div class="d-flex flex-column align-start gap-1">
+            @if (ImageUrl != null)
+            {
+                <img src="@ImageUrl" alt="@Label"
+                     style="@($"height: {ImageHeight}px; max-width: 220px; object-fit: contain; border-radius: 4px; border: 1px solid var(--mud-palette-lines-default); background: repeating-conic-gradient(var(--mud-palette-background-gray) 0% 25%, transparent 0% 50%) 50% / 12px 12px")" />
+            }
+            else
+            {
+                <MudText Typo="@Typo.caption">@NullText</MudText>
+            }
+
+            @if (!Readonly)
+            {
+                <div class="d-flex flex-wrap align-center" style="margin-inline-start: -8px">
+                    @* the picked file is the image above once saved: no list of picked files *@
+                    <MudFileUpload T="IBrowserFile" Accept="@Accept" FilesChanged="@Upload" Disabled="@_isWorking.IsBusy"
+                                   Class="ma-0" Style="width: auto">
+                        <CustomContent>
+                            <MudButton Size="@Size.Small" Variant="@Variant.Text" Color="@Color.Primary"
+                                       StartIcon="@Icons.Material.Outlined.Upload" Disabled="@_isWorking.IsBusy"
+                                       OnClick="@context.OpenFilePickerAsync">@UploadText</MudButton>
+                        </CustomContent>
+                        <SelectedTemplate />
+                    </MudFileUpload>
+                    @if (ImageUrl != null && OnRemove.HasDelegate)
+                    {
+                        <MudButton Size="@Size.Small" Variant="@Variant.Text" Color="@Color.Error"
+                                   StartIcon="@Icons.Material.Outlined.Delete" Disabled="@_isWorking.IsBusy"
+                                   OnClick="@Remove">@RemoveText</MudButton>
+                    }
+                </div>
+            }
+        </div>
+    };
+
+    private async Task Upload(IBrowserFile? file)
+    {
+        if (file == null)
+            return;
+
+        try
+        {
+            using var busy = _isWorking.Start();
+            var image = await file.RequestImageFileAsync(Format, MaxWidth, MaxHeight);
+            await using var stream = image.OpenReadStream(MaxReadSize);
+            using var memory = new MemoryStream();
+            await stream.CopyToAsync(memory);
+            await OnUpload.InvokeAsync(new PropertyImageFile
+            {
+                Content = memory.ToArray(),
+                ContentType = image.ContentType,
+                Name = file.Name
+            });
+            Snackbar.Add(string.Format(CommonResource.ItemUpdated, Label), Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            await ErrorDialog.ShowAsync(DialogService, ex);
+        }
+    }
+
+    private async Task Remove()
+    {
+        try
+        {
+            using var busy = _isWorking.Start();
+            await OnRemove.InvokeAsync();
+            Snackbar.Add(string.Format(CommonResource.ItemRemoved, Label), Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            await ErrorDialog.ShowAsync(DialogService, ex);
+        }
+    }
+}

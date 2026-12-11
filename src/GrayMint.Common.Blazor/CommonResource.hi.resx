@@ -151,6 +151,12 @@
   <data name="Download" xml:space="preserve">
     <value>डाउनलोड</value>
   </data>
+  <data name="Upload" xml:space="preserve">
+    <value>अपलोड करें</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>हटाएं</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>बंद करें</value>
   </data>
