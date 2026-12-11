@@ -312,5 +312,8 @@
   <data name="RequestTimeoutFormat" xml:space="preserve">
     <value>The server did not answer within {0} seconds.</value>
   </data>
+  <data name="EditFormat" xml:space="preserve">
+    <value>Edit {0}</value>
+  </data>
 </root>
 

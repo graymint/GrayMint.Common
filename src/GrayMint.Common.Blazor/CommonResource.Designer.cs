@@ -29,7 +29,7 @@ namespace GrayMint.Common.Blazor {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal CommonResource() {
+        public CommonResource() {
         }
         
         /// <summary>
@@ -147,6 +147,15 @@ namespace GrayMint.Common.Blazor {
         public static string Download {
             get {
                 return ResourceManager.GetString("Download", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit {0}.
+        /// </summary>
+        public static string EditFormat {
+            get {
+                return ResourceManager.GetString("EditFormat", resourceCulture);
             }
         }
         

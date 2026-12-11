@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <!-- Microsoft's build-time document generator, which TestWebApp.Client's build calls -->
-    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" Version="11.0.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" Version="11.0.1" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

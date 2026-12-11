@@ -247,4 +247,7 @@
   <data name="RequestTimeoutFormat" xml:space="preserve">
     <value>Le serveur n'a pas répondu dans les {0} secondes.</value>
   </data>
+  <data name="EditFormat" xml:space="preserve">
+    <value>Modifier {0}</value>
+  </data>
 </root>

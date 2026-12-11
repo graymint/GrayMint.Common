@@ -247,4 +247,7 @@
   <data name="RequestTimeoutFormat" xml:space="preserve">
     <value>服务器未在 {0} 秒内响应。</value>
   </data>
+  <data name="EditFormat" xml:space="preserve">
+    <value>编辑{0}</value>
+  </data>
 </root>

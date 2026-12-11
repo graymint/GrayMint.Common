@@ -247,4 +247,7 @@
   <data name="RequestTimeoutFormat" xml:space="preserve">
     <value>Sunucu {0} saniye içinde yanıt vermedi.</value>
   </data>
+  <data name="EditFormat" xml:space="preserve">
+    <value>Düzenle: {0}</value>
+  </data>
 </root>

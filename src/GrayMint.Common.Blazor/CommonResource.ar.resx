@@ -247,4 +247,7 @@
   <data name="RequestTimeoutFormat" xml:space="preserve">
     <value>لم يستجب الخادم خلال المهلة المحددة بالثواني: {0}.</value>
   </data>
+  <data name="EditFormat" xml:space="preserve">
+    <value>تعديل {0}</value>
+  </data>
 </root>
